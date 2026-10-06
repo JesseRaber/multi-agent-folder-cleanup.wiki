@@ -1,16 +1,27 @@
 # Multi-Agent Folder Cleanup
 
+Agent skill for a shared project folder used by more than one AI model. It is for Claude, ChatGPT, Codex, Microsoft Copilot, Gemini, Grok, Opal, and local models that keep saving into the same OneDrive, SharePoint, NAS, or handoff workspace.
+
 Canonical skill: [`skills/multi-agent-folder-cleanup/`](https://github.com/JesseRaber/multi-agent-folder-cleanup/tree/main/skills/multi-agent-folder-cleanup)
 
-Version **1.6.0**, as of 2026-10-06. Report as: **Loaded Multi-Agent Folder Cleanup v1.6.0**.
+Version **1.6.1**, released 2026-10-06. Report as: **Loaded Multi-Agent Folder Cleanup v1.6.1**. Current release: [v1.6.1](https://github.com/JesseRaber/multi-agent-folder-cleanup/releases/tag/v1.6.1).
 
 This page is a short pointer. The repository is the authority. A release archive, chat upload, or host-local cache is not. Protocol lives in the skill folder, not here, so this page does not drift into a second copy.
 
 Goal: an agent opening a shared folder cold can tell what is true now, what is proposed, what is incoming, and what is historical — without choosing between plausible copies.
 
+## Documentation
+
+- [Install](Install) — which ZIP for Claude, ChatGPT, Codex, Copilot, Gemini, Opal, and Grok
+- [Modes](Modes) — Work, Audit, Plan, and Execute
+- [Scripts](Scripts) — read-only audit, move, and record checks
+- [FAQ](FAQ) — common install and safety questions
+- [Changelog](Changelog) — what changed through v1.6.1
+- [README](https://github.com/JesseRaber/multi-agent-folder-cleanup/blob/main/README.md) — repository landing page
+
 ## Install
 
-Prebuilt packages are on each [release](https://github.com/JesseRaber/multi-agent-folder-cleanup/releases). Current release: [v1.6.0](https://github.com/JesseRaber/multi-agent-folder-cleanup/releases/tag/v1.6.0). Details and host notes: [README](https://github.com/JesseRaber/multi-agent-folder-cleanup/blob/main/README.md).
+Prebuilt packages are on each [release](https://github.com/JesseRaber/multi-agent-folder-cleanup/releases). Host notes: [Install](Install) and the [README](https://github.com/JesseRaber/multi-agent-folder-cleanup/blob/main/README.md).
 
 | Your AI app | Download |
 |---|---|
@@ -28,7 +39,7 @@ Host packages leave out what that host rejects. The Copilot package has no `.ps1
 
 ## Modes
 
-State the mode in the first line. An ambiguous request defaults to Audit.
+State the mode in the first line. A question about the folder itself defaults to Audit unless execution is explicitly authorized. Ordinary save, name, and index work is Work mode.
 
 | Mode | Typical request | Allowed |
 |---|---|---|
@@ -43,13 +54,14 @@ Read order is in [SKILL.md](https://github.com/JesseRaber/multi-agent-folder-cle
 
 ## Scripts
 
-`audit_folder.py`, `audit_folder.ps1`, and `verify_move.py` are read-only against the target. `verify_move.py` never moves files. On Windows or OneDrive, prefer `audit_folder.ps1`. Elsewhere, record hydration as unverified until checked on Windows. Connector-only access is not an Execute path for moves.
+`audit_folder.py`, `audit_folder.ps1`, `verify_move.py`, and `verify_records.py` are read-only against the target. `verify_move.py` never moves files. `verify_records.py` checks shared records and does not modify them. On Windows or OneDrive, prefer `audit_folder.ps1`. Elsewhere, record hydration as unverified until checked on Windows. Connector-only access is not an Execute path for moves.
 
 ```bash
 python skills/multi-agent-folder-cleanup/scripts/audit_folder.py --version
+python skills/multi-agent-folder-cleanup/scripts/verify_records.py --version
 ```
 
-Documented move-verification recipes pass `--root`. Calls without it still run, and emit a confinement warning. Command details: [README](https://github.com/JesseRaber/multi-agent-folder-cleanup/blob/main/README.md#what-the-scripts-do) and [audit-tools.md](https://github.com/JesseRaber/multi-agent-folder-cleanup/blob/main/skills/multi-agent-folder-cleanup/references/audit-tools.md).
+Documented move-verification recipes pass `--root`. Calls without it still run, and emit a confinement warning. Command details: [Scripts](Scripts), [README](https://github.com/JesseRaber/multi-agent-folder-cleanup/blob/main/README.md#what-the-scripts-do), and [audit-tools.md](https://github.com/JesseRaber/multi-agent-folder-cleanup/blob/main/skills/multi-agent-folder-cleanup/references/audit-tools.md).
 
 ## Since the 2026-10-03 pointer
 
@@ -57,9 +69,10 @@ Documented move-verification recipes pass `--root`. Calls without it still run, 
 - v1.5.2: `verify_move.py --root` confines sources and targets; the legacy workflow router is removed.
 - v1.5.3: documented recipes pass `--root`; Python and PowerShell agree on ZIP-member safety, hash classes, and session-header parsing.
 - v1.6.0: shared-record edits keep recoverable non-credential copies; reruns are idempotent; session logs keep their owner and open work; secret redaction stays narrow. Optional Project Rules are 3.2.0 and are not adopted by installing the skill.
+- v1.6.1: read-only `verify_records.py` for SHA-256, encoding, line endings, mojibake, relative links, and Markdown tables. Work mode asks agents to cite that output before calling a shared-record edit verified.
 
-Details stay in the [changelog](https://github.com/JesseRaber/multi-agent-folder-cleanup/blob/main/CHANGELOG.md) and the [v1.6.0 release](https://github.com/JesseRaber/multi-agent-folder-cleanup/releases/tag/v1.6.0).
+Details stay in the [changelog](Changelog) and the [v1.6.1 release](https://github.com/JesseRaber/multi-agent-folder-cleanup/releases/tag/v1.6.1).
 
 ## History
 
-This Home page replaced the 2026-09-01 v1.0.0 text on 2026-10-03, pointed at v1.5.3 earlier on 2026-10-06, and was updated to v1.6.0 the same day. The 2026-10-03 text named version 1.5.0 and linked `references/workflow.md`. That older v1.0.0 text named `adapters/claude/plugin.json` and omitted Work mode.
+This Home page replaced the 2026-09-01 v1.0.0 text on 2026-10-03, pointed at v1.5.3 and then v1.6.0 on 2026-10-06, and was updated to v1.6.1 the same day. The 2026-10-03 text named version 1.5.0 and linked `references/workflow.md`. That older v1.0.0 text named `adapters/claude/plugin.json` and omitted Work mode.
