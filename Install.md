@@ -1,6 +1,6 @@
 # Install Multi-Agent Folder Cleanup
 
-Install the current release, **v1.6.1** (2026-10-06), from [GitHub releases](https://github.com/JesseRaber/multi-agent-folder-cleanup/releases/tag/v1.6.1). The repository is the authority if a downloaded copy disagrees with it.
+Install the current release, **v1.6.2** (2026-10-08), from [GitHub releases](https://github.com/JesseRaber/multi-agent-folder-cleanup/releases/tag/v1.6.2). The repository is the authority if a downloaded copy disagrees with it.
 
 This page names the package. Host steps stay in the install guides shipped inside each ZIP and in the [README](https://github.com/JesseRaber/multi-agent-folder-cleanup/blob/main/README.md).
 
@@ -8,10 +8,10 @@ This page names the package. Host steps stay in the install guides shipped insid
 
 | Your AI app | Download | Why this package |
 |---|---|---|
-| Claude app skill upload, ChatGPT or Codex standalone skills, Grok, local models, any skills folder | `multi-agent-folder-cleanup-1.6.1-UNIVERSAL-skill.zip` | Full skill folder, including Work mode and the Python helpers |
+| Claude app skill upload, ChatGPT or Codex standalone skills, local models, any skills folder | `multi-agent-folder-cleanup-1.6.2-UNIVERSAL-skill.zip` | Full skill folder, including Work mode and the Python helpers |
 | Claude Code `/plugin install` | `…-claude-code-plugin.zip` | Plugin layout. The Claude app uploader rejects this ZIP |
 | Codex / ChatGPT plugin marketplace | `…-codex-chatgpt-plugin.zip` | OpenAI plugin package. Directory publication is a separate OpenAI review and is not claimed here |
-| Microsoft Copilot agent skill upload | `…-microsoft-copilot-agent-only.zip` | No `.ps1`. Copilot's skill upload rejects PowerShell scripts |
+| Microsoft Copilot agent skill upload, **Grok** | `…-microsoft-copilot-agent-only.zip` | No `.ps1`. Copilot's skill upload rejects PowerShell scripts; Grok rejected the Universal ZIP for `.ps1` and accepted this one (owner upload test, 2026-10-05) |
 | Gemini Apps skill upload | `…-gemini-apps-only.zip` | Omits audit scripts, `agents/openai.yaml`, and project rules. Gemini's upload scan rejects the audit script |
 | Opal skill import | `…-opal-only.zip` | Markdown only: `SKILL.md` plus `references/*.md` |
 | Optional Project Rules template only | `…-project-rules-optional.zip` | Copyable template. Installing the skill does not adopt it |
@@ -34,6 +34,6 @@ Get-FileHash .\multi-agent-folder-cleanup-*.zip -Algorithm SHA256
 
 ## Loaded check
 
-A loaded skill reports **Loaded Multi-Agent Folder Cleanup v1.6.1**. A folder question starts with **Mode: Audit** and stays read-only until a specific mutation list is approved.
+A loaded skill reports **Loaded Multi-Agent Folder Cleanup v1.6.2**. A folder question starts with **Mode: Audit** and stays read-only until a specific mutation list is approved.
 
 See [Modes](Modes), [Scripts](Scripts), and [FAQ](FAQ).

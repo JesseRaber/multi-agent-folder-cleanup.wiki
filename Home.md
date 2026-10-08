@@ -4,7 +4,7 @@ Agent skill for a shared project folder used by more than one AI model. It is fo
 
 Canonical skill: [`skills/multi-agent-folder-cleanup/`](https://github.com/JesseRaber/multi-agent-folder-cleanup/tree/main/skills/multi-agent-folder-cleanup)
 
-Version **1.6.1**, released 2026-10-06. Report as: **Loaded Multi-Agent Folder Cleanup v1.6.1**. Current release: [v1.6.1](https://github.com/JesseRaber/multi-agent-folder-cleanup/releases/tag/v1.6.1).
+Version **1.6.2**, released 2026-10-08. Report as: **Loaded Multi-Agent Folder Cleanup v1.6.2**. Current release: [v1.6.2](https://github.com/JesseRaber/multi-agent-folder-cleanup/releases/tag/v1.6.2).
 
 This page is a short pointer. The repository is the authority. A release archive, chat upload, or host-local cache is not. Protocol lives in the skill folder, not here, so this page does not drift into a second copy.
 
@@ -16,7 +16,7 @@ Goal: an agent opening a shared folder cold can tell what is true now, what is p
 - [Modes](Modes) — Work, Audit, Plan, and Execute
 - [Scripts](Scripts) — read-only audit, move, and record checks
 - [FAQ](FAQ) — common install and safety questions
-- [Changelog](Changelog) — what changed through v1.6.1
+- [Changelog](Changelog) — what changed through v1.6.2
 - [README](https://github.com/JesseRaber/multi-agent-folder-cleanup/blob/main/README.md) — repository landing page
 
 ## Install
@@ -25,17 +25,17 @@ Prebuilt packages are on each [release](https://github.com/JesseRaber/multi-agen
 
 | Your AI app | Download |
 |---|---|
-| Almost everything: Claude app skill upload, ChatGPT/Codex standalone skills, Grok, local models, any skills folder | `…-UNIVERSAL-skill.zip` |
+| Almost everything: Claude app skill upload, ChatGPT/Codex standalone skills, local models, any skills folder | `…-UNIVERSAL-skill.zip` |
 | Claude Code `/plugin install` (not the Claude app uploader) | `…-claude-code-plugin.zip` |
 | Codex / ChatGPT plugin marketplace | `…-codex-chatgpt-plugin.zip` |
-| Microsoft Copilot agent skill upload | `…-microsoft-copilot-agent-only.zip` |
+| Microsoft Copilot agent skill upload, **Grok** | `…-microsoft-copilot-agent-only.zip` |
 | Gemini Apps skill upload | `…-gemini-apps-only.zip` |
 | Opal skill import | `…-opal-only.zip` |
 | Optional Project Rules template only | `…-project-rules-optional.zip` |
 
 Coding agents that install from GitHub can use the repository directly. Keep the extracted structure intact. Do not install from a mixed archive with nested packages or loose duplicate scripts. Releases before v1.5.0 used older asset names (`-skill`, `-portable`, `-claude`, `-openai`, `-gemini-apps`, `-project-rules`). There is no `adapters/` tree.
 
-Host packages leave out what that host rejects. The Copilot package has no `.ps1`. The Gemini Apps package omits the audit scripts, `agents/openai.yaml`, and project rules. Opal imports Markdown only. If a host package has no `references/project-rules/` folder, use the optional ZIP or the repository; do not reconstruct the template.
+Host packages leave out what that host rejects. The Copilot package has no `.ps1`; Grok needs it too, because Grok rejects the Universal ZIP's `.ps1`. The Gemini Apps package omits the audit scripts, `agents/openai.yaml`, and project rules. Opal imports Markdown only. If a host package has no `references/project-rules/` folder, use the optional ZIP or the repository; do not reconstruct the template.
 
 ## Modes
 
@@ -70,9 +70,10 @@ Documented move-verification recipes pass `--root`. Calls without it still run, 
 - v1.5.3: documented recipes pass `--root`; Python and PowerShell agree on ZIP-member safety, hash classes, and session-header parsing.
 - v1.6.0: shared-record edits keep recoverable non-credential copies; reruns are idempotent; session logs keep their owner and open work; secret redaction stays narrow. Optional Project Rules are 3.2.0 and are not adopted by installing the skill.
 - v1.6.1: read-only `verify_records.py` for SHA-256, encoding, line endings, mojibake, relative links, and Markdown tables. Work mode asks agents to cite that output before calling a shared-record edit verified.
+- v1.6.2: release safety. Grok uses the Copilot package; releases are drafted, verified and never overwritten; Windows and Linux builds match. The skill behaves the same as v1.6.1.
 
-Details stay in the [changelog](Changelog) and the [v1.6.1 release](https://github.com/JesseRaber/multi-agent-folder-cleanup/releases/tag/v1.6.1).
+Details stay in the [changelog](Changelog) and the [v1.6.2 release](https://github.com/JesseRaber/multi-agent-folder-cleanup/releases/tag/v1.6.2).
 
 ## History
 
-This Home page replaced the 2026-09-01 v1.0.0 text on 2026-10-03, pointed at v1.5.3 and then v1.6.0 on 2026-10-06, and was updated to v1.6.1 the same day. The 2026-10-03 text named version 1.5.0 and linked `references/workflow.md`. That older v1.0.0 text named `adapters/claude/plugin.json` and omitted Work mode.
+This Home page replaced the 2026-09-01 v1.0.0 text on 2026-10-03, pointed at v1.5.3 and then v1.6.0 on 2026-10-06, was updated to v1.6.1 the same day, and to v1.6.2 on 2026-10-08. The 2026-10-03 text named version 1.5.0 and linked `references/workflow.md`. That older v1.0.0 text named `adapters/claude/plugin.json` and omitted Work mode.

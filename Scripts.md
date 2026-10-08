@@ -1,6 +1,6 @@
 # Read-only folder and record scripts
 
-v1.6.1 ships four helpers under `skills/multi-agent-folder-cleanup/scripts/`. None of them move, copy, or delete the target folder. `verify_move.py` never moves files. `verify_records.py` does not modify the records it checks.
+v1.6.2 ships four helpers under `skills/multi-agent-folder-cleanup/scripts/`. None of them move, copy, or delete the target folder. `verify_move.py` never moves files. `verify_records.py` does not modify the records it checks.
 
 | Script | What it checks | Limit |
 |---|---|---|

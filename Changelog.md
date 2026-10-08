@@ -1,6 +1,14 @@
 # Changelog
 
-Current release: **[v1.6.1](https://github.com/JesseRaber/multi-agent-folder-cleanup/releases/tag/v1.6.1)** (2026-10-06). The full history is [CHANGELOG.md](https://github.com/JesseRaber/multi-agent-folder-cleanup/blob/main/CHANGELOG.md). This page does not replace it.
+Current release: **[v1.6.2](https://github.com/JesseRaber/multi-agent-folder-cleanup/releases/tag/v1.6.2)** (2026-10-08). The full history is [CHANGELOG.md](https://github.com/JesseRaber/multi-agent-folder-cleanup/blob/main/CHANGELOG.md). This page does not replace it.
+
+## v1.6.2 — release safety
+
+- Grok routed to the `-microsoft-copilot-agent-only` package (Grok rejects the Universal ZIP's `.ps1`; owner upload test 2026-10-05).
+- Draft-first release workflow: refuses an existing release, requires the notes file, never replaces published assets.
+- `packaging/check_versions.py`, `packaging/verify_release.py` and `HOST_INSTALL_LOG.md` added; Windows and Linux builds give identical archives.
+- No change to the skill's modes or rules.
+- Release notes: [packaging/RELEASE_NOTES_v1.6.2.md](https://github.com/JesseRaber/multi-agent-folder-cleanup/blob/main/packaging/RELEASE_NOTES_v1.6.2.md).
 
 ## v1.6.1 — record verification
 

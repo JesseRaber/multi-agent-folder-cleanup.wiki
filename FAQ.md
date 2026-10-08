@@ -1,6 +1,6 @@
 # FAQ
 
-Answers below match repository `main` and release **v1.6.1** (2026-10-06). The [repository](https://github.com/JesseRaber/multi-agent-folder-cleanup) wins if this page and a downloaded copy disagree.
+Answers below match repository `main` and release **v1.6.2** (2026-10-08). The [repository](https://github.com/JesseRaber/multi-agent-folder-cleanup) wins if this page and a downloaded copy disagree.
 
 ## What is Multi-Agent Folder Cleanup?
 
@@ -8,11 +8,15 @@ An MIT-licensed agent skill for a shared project folder used by more than one AI
 
 ## Which file do I install?
 
-Use the ZIP that matches the host. The usual download is `multi-agent-folder-cleanup-1.6.1-UNIVERSAL-skill.zip`. Claude Code, Codex/ChatGPT plugins, Microsoft Copilot, Gemini Apps, and Opal each have a narrower package. See [Install](Install).
+Use the ZIP that matches the host. The usual download is `multi-agent-folder-cleanup-1.6.2-UNIVERSAL-skill.zip`. Claude Code, Codex/ChatGPT plugins, Microsoft Copilot (also used for Grok), Gemini Apps, and Opal each have a narrower package. See [Install](Install).
 
 ## Does it move or delete files by itself?
 
 No. Audit is read-only. Plan only proposes a map. Execute follows an approved mutation list. Deletion is never included unless a separate approval names each target. The scripts do not move files.
+
+## What changed in v1.6.2?
+
+Release safety only; the skill behaves the same as v1.6.1. Grok now points to the Copilot package, releases are created as drafts and verified before publishing, published assets are never replaced, and Windows and Linux builds give identical archives. See [Changelog](Changelog).
 
 ## What changed in v1.6.1?
 

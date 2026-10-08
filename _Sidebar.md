@@ -10,5 +10,5 @@
 - [Work mode](https://github.com/JesseRaber/multi-agent-folder-cleanup/blob/main/skills/multi-agent-folder-cleanup/references/work-mode.md)
 - [Preconditions](https://github.com/JesseRaber/multi-agent-folder-cleanup/blob/main/skills/multi-agent-folder-cleanup/references/preconditions.md)
 - [README](https://github.com/JesseRaber/multi-agent-folder-cleanup/blob/main/README.md)
-- [Release v1.6.1](https://github.com/JesseRaber/multi-agent-folder-cleanup/releases/tag/v1.6.1)
+- [Release v1.6.2](https://github.com/JesseRaber/multi-agent-folder-cleanup/releases/tag/v1.6.2)
 - [Releases](https://github.com/JesseRaber/multi-agent-folder-cleanup/releases)

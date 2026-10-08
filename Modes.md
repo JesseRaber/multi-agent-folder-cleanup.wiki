@@ -22,4 +22,4 @@ A question about the folder itself defaults to Audit unless execution is explici
 
 Deletion is never in scope by default. Optional Project Rules 3.2.0 are a separate adoption. Installing the skill does not install them.
 
-Current release: [v1.6.1](https://github.com/JesseRaber/multi-agent-folder-cleanup/releases/tag/v1.6.1).
+Current release: [v1.6.2](https://github.com/JesseRaber/multi-agent-folder-cleanup/releases/tag/v1.6.2).
