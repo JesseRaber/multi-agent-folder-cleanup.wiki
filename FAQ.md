@@ -1,6 +1,6 @@
 # FAQ
 
-Answers below match repository `main` and release **v1.6.2** (2026-10-08). The [repository](https://github.com/JesseRaber/multi-agent-folder-cleanup) wins if this page and a downloaded copy disagree.
+Answers below match repository `main` and release **v1.7.1** (2026-10-09). The [repository](https://github.com/JesseRaber/multi-agent-folder-cleanup) wins if this page and a downloaded copy disagree.
 
 ## What is Multi-Agent Folder Cleanup?
 
@@ -8,11 +8,19 @@ An MIT-licensed agent skill for a shared project folder used by more than one AI
 
 ## Which file do I install?
 
-Use the ZIP that matches the host. The usual download is `multi-agent-folder-cleanup-1.6.2-UNIVERSAL-skill.zip`. Claude Code, Codex/ChatGPT plugins, Microsoft Copilot (also used for Grok), Gemini Apps, and Opal each have a narrower package. See [Install](Install).
+Use the ZIP that matches the host. The usual download is `multi-agent-folder-cleanup-1.7.1-UNIVERSAL-skill.zip`. Claude Code, Codex/ChatGPT plugins, Microsoft Copilot (also used for Grok), Gemini Apps, and Opal each have a narrower package. See [Install](Install).
 
 ## Does it move or delete files by itself?
 
 No. Audit is read-only. Plan only proposes a map. Execute follows an approved mutation list. Deletion is never included unless a separate approval names each target. The scripts do not move files.
+
+## What changed in v1.7.1?
+
+Aligns with Project Rules 4.0.0. Work-mode refinements around session logs, tool slugs, pre-edit copies, provenance PENDING rows, and PowerShell 5.1 write mechanics. Helpers treat closed sessions correctly, use file times for activity, and `verify_records.py` now flags UTF-16/NUL damage. See [Changelog](Changelog).
+
+## What changed in v1.7.0?
+
+Add-only agent fallback with `_PROVENANCE.md`, opt-in sequential writers, leftover pending file handling, sync conflict copy checks, cloud connector guidance, and expanded audit helpers. Optional Project Rules 3.3.0. See [Changelog](Changelog).
 
 ## What changed in v1.6.2?
 
@@ -32,7 +40,7 @@ Only the Windows PowerShell audit helper can inspect placeholder attributes. A L
 
 ## Does installing the skill adopt the Project Rules?
 
-No. `references/project-rules/` is an optional template (3.2.0 in v1.6.0 and later). Adoption is a separate owner decision.
+No. `references/project-rules/` is an optional template (4.0.0 in v1.7.1). Adoption is a separate owner decision. Fill section 13 and paste section 0 into hosts that never read the folder.
 
 ## Where is workflow.md?
 

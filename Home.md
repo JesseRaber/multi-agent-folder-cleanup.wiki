@@ -4,7 +4,7 @@ Agent skill for a shared project folder used by more than one AI model. It is fo
 
 Canonical skill: [`skills/multi-agent-folder-cleanup/`](https://github.com/JesseRaber/multi-agent-folder-cleanup/tree/main/skills/multi-agent-folder-cleanup)
 
-Version **1.6.2**, released 2026-10-08. Report as: **Loaded Multi-Agent Folder Cleanup v1.6.2**. Current release: [v1.6.2](https://github.com/JesseRaber/multi-agent-folder-cleanup/releases/tag/v1.6.2).
+Version **1.7.1**, released 2026-10-09. Report as: **Loaded Multi-Agent Folder Cleanup v1.7.1 (SKILL.md at <path>; helpers <version>)**. Current release: [v1.7.1](https://github.com/JesseRaber/multi-agent-folder-cleanup/releases/tag/v1.7.1).
 
 This page is a short pointer. The repository is the authority. A release archive, chat upload, or host-local cache is not. Protocol lives in the skill folder, not here, so this page does not drift into a second copy.
 
@@ -16,7 +16,7 @@ Goal: an agent opening a shared folder cold can tell what is true now, what is p
 - [Modes](Modes) — Work, Audit, Plan, and Execute
 - [Scripts](Scripts) — read-only audit, move, and record checks
 - [FAQ](FAQ) — common install and safety questions
-- [Changelog](Changelog) — what changed through v1.6.2
+- [Changelog](Changelog) — what changed through v1.7.1
 - [README](https://github.com/JesseRaber/multi-agent-folder-cleanup/blob/main/README.md) — repository landing page
 
 ## Install
@@ -71,9 +71,12 @@ Documented move-verification recipes pass `--root`. Calls without it still run, 
 - v1.6.0: shared-record edits keep recoverable non-credential copies; reruns are idempotent; session logs keep their owner and open work; secret redaction stays narrow. Optional Project Rules are 3.2.0 and are not adopted by installing the skill.
 - v1.6.1: read-only `verify_records.py` for SHA-256, encoding, line endings, mojibake, relative links, and Markdown tables. Work mode asks agents to cite that output before calling a shared-record edit verified.
 - v1.6.2: release safety. Grok uses the Copilot package; releases are drafted, verified and never overwritten; Windows and Linux builds match. The skill behaves the same as v1.6.1.
+- v1.6.3: portfolio audit corrections (filename times, brief matrix, helper path/version, non-loading backups).
+- v1.7.0: add-only agents with `_PROVENANCE.md`, sequential writers opt-in, leftover pending files, sync conflict copies, cloud connector guidance, expanded audit sections and helpers (`--pending`, enhanced `--orient`/`--portfolio`). Optional Project Rules 3.3.0.
+- v1.7.1: aligns with Project Rules 4.0.0 (section 0 + invariant 1–12 + per-project section 13). Work-mode refinements (read-only limits session log only when prohibited, one slug per runtime, one pre-edit copy before full replacement, apply PENDING from provenance, PowerShell 5.1 write rules). Helpers: closed sessions never listed as active, activity by file times, provenance PENDING count, UTF-16/NUL flags in `verify_records.py`.
 
-Details stay in the [changelog](Changelog) and the [v1.6.2 release](https://github.com/JesseRaber/multi-agent-folder-cleanup/releases/tag/v1.6.2).
+Details stay in the [changelog](Changelog) and the [v1.7.1 release](https://github.com/JesseRaber/multi-agent-folder-cleanup/releases/tag/v1.7.1).
 
 ## History
 
-This Home page replaced the 2026-09-01 v1.0.0 text on 2026-10-03, pointed at v1.5.3 and then v1.6.0 on 2026-10-06, was updated to v1.6.1 the same day, and to v1.6.2 on 2026-10-08. The 2026-10-03 text named version 1.5.0 and linked `references/workflow.md`. That older v1.0.0 text named `adapters/claude/plugin.json` and omitted Work mode.
+This Home page replaced the 2026-09-01 v1.0.0 text on 2026-10-03, pointed at v1.5.3 and then v1.6.0 on 2026-10-06, was updated to v1.6.1 the same day, to v1.6.2 on 2026-10-08, and to v1.7.1 on 2026-10-09. The 2026-10-03 text named version 1.5.0 and linked `references/workflow.md`. That older v1.0.0 text named `adapters/claude/plugin.json` and omitted Work mode.

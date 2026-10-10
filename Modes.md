@@ -20,6 +20,6 @@ A question about the folder itself defaults to Audit unless execution is explici
 
 `references/workflow.md` was removed in v1.5.2. SKILL.md is the router.
 
-Deletion is never in scope by default. Optional Project Rules 3.2.0 are a separate adoption. Installing the skill does not install them.
+Deletion is never in scope by default. Optional Project Rules 4.0.0 are a separate adoption. Installing the skill does not install them.
 
-Current release: [v1.6.2](https://github.com/JesseRaber/multi-agent-folder-cleanup/releases/tag/v1.6.2).
+Current release: [v1.7.1](https://github.com/JesseRaber/multi-agent-folder-cleanup/releases/tag/v1.7.1).
