@@ -3,6 +3,7 @@
 - [Home](Home)
 - [Install](Install)
 - [Modes](Modes)
+- [Safety rules](Safety-rules)
 - [Scripts](Scripts)
 - [FAQ](FAQ)
 - [Changelog](Changelog)
