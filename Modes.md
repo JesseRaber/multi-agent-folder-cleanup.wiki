@@ -14,12 +14,16 @@ A question about the folder itself defaults to Audit unless execution is explici
 ## Where to read
 
 - Router: [SKILL.md](https://github.com/JesseRaber/multi-agent-folder-cleanup/blob/main/skills/multi-agent-folder-cleanup/SKILL.md)
-- Work: [work-mode.md](https://github.com/JesseRaber/multi-agent-folder-cleanup/blob/main/skills/multi-agent-folder-cleanup/references/work-mode.md)
-- Cleanup start: [preconditions.md](https://github.com/JesseRaber/multi-agent-folder-cleanup/blob/main/skills/multi-agent-folder-cleanup/references/preconditions.md)
-- Audit, Plan, and Execute: `audit-mode.md`, `plan-mode.md`, `execute-moves.md`, `execute-records.md` in the same `references/` folder
+- Work: [work-mode.md](https://github.com/JesseRaber/multi-agent-folder-cleanup/blob/main/skills/multi-agent-folder-cleanup/references/work-mode.md); also [work-mode-baseline.md](https://github.com/JesseRaber/multi-agent-folder-cleanup/blob/main/skills/multi-agent-folder-cleanup/references/work-mode-baseline.md) unless the project has adopted Project Rules 4.0.0 or later
+- Cleanup start: [preconditions.md](https://github.com/JesseRaber/multi-agent-folder-cleanup/blob/main/skills/multi-agent-folder-cleanup/references/preconditions.md) and [cleanup-principles.md](https://github.com/JesseRaber/multi-agent-folder-cleanup/blob/main/skills/multi-agent-folder-cleanup/references/cleanup-principles.md)
+- Audit: [audit-mode.md](https://github.com/JesseRaber/multi-agent-folder-cleanup/blob/main/skills/multi-agent-folder-cleanup/references/audit-mode.md) (rarer checks and confusion sources in [audit-edge-cases.md](https://github.com/JesseRaber/multi-agent-folder-cleanup/blob/main/skills/multi-agent-folder-cleanup/references/audit-edge-cases.md) on demand)
+- Plan: [plan-mode.md](https://github.com/JesseRaber/multi-agent-folder-cleanup/blob/main/skills/multi-agent-folder-cleanup/references/plan-mode.md)
+- Execute: [execute-principles.md](https://github.com/JesseRaber/multi-agent-folder-cleanup/blob/main/skills/multi-agent-folder-cleanup/references/execute-principles.md), then [execute-moves.md](https://github.com/JesseRaber/multi-agent-folder-cleanup/blob/main/skills/multi-agent-folder-cleanup/references/execute-moves.md) or [execute-records.md](https://github.com/JesseRaber/multi-agent-folder-cleanup/blob/main/skills/multi-agent-folder-cleanup/references/execute-records.md)
 
 `references/workflow.md` was removed in v1.5.2. SKILL.md is the router.
 
-Deletion is never in scope by default. Optional Project Rules 4.0.0 are a separate adoption. Installing the skill does not install them.
+Deletion is never in scope by default. Before any delete in Execute, run the recycle-path test: send one test file to the Recycle Bin (or provider trash) with the exact command that will be used, confirm it reached the bin and is gone from its path, and stop if not. A delete through a remote shell or device bridge without a passing test does not happen. Record the test result in the session log before the first target.
 
-Current release: [v1.7.1](https://github.com/JesseRaber/multi-agent-folder-cleanup/releases/tag/v1.7.1).
+Optional Project Rules are a separate adoption. Installing the skill does not install them.
+
+Current release: [v1.8.0](https://github.com/JesseRaber/multi-agent-folder-cleanup/releases/tag/v1.8.0).

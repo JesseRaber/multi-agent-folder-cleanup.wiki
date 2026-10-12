@@ -1,6 +1,6 @@
 # FAQ
 
-Answers below match repository `main` and release **v1.7.1** (2026-10-09). The [repository](https://github.com/JesseRaber/multi-agent-folder-cleanup) wins if this page and a downloaded copy disagree.
+Answers below match repository `main` and release **v1.8.0**. The [repository](https://github.com/JesseRaber/multi-agent-folder-cleanup) wins if this page and a downloaded copy disagree.
 
 ## What is Multi-Agent Folder Cleanup?
 
@@ -8,11 +8,23 @@ An MIT-licensed agent skill for a shared project folder used by more than one AI
 
 ## Which file do I install?
 
-Use the ZIP that matches the host. The usual download is `multi-agent-folder-cleanup-1.7.1-UNIVERSAL-skill.zip`. Claude Code, Codex/ChatGPT plugins, Microsoft Copilot (also used for Grok), Gemini Apps, and Opal each have a narrower package. See [Install](Install).
+Use the ZIP that matches the host. The usual download is `multi-agent-folder-cleanup-1.8.0-UNIVERSAL-skill.zip`. Claude Code, Codex/ChatGPT plugins, Microsoft Copilot (also used for Grok), Gemini Apps, and Opal each have a narrower package. See [Install](Install).
+
+## Which package does Grok use?
+
+The `microsoft-copilot-agent-only` ZIP, because Grok rejects the Universal ZIP because of `audit_folder.ps1`.
 
 ## Does it move or delete files by itself?
 
-No. Audit is read-only. Plan only proposes a map. Execute follows an approved mutation list. Deletion is never included unless a separate approval names each target. The scripts do not move files.
+No. Audit is read-only. Plan only proposes a map. Execute follows an approved mutation list. Deletion is never included unless a separate approval names each target. Before any delete, run the recycle-path test and stop if it fails. The scripts do not move files.
+
+## What changed in v1.8.0?
+
+Smaller per-mode read sets (new on-demand references: work-mode-baseline.md, audit-edge-cases.md, execute-principles.md, release-packages.md). Recycle-path test before any delete (no delete through a remote shell or bridge without a passing test). Helper fixes for report times and session-index. See [Changelog](Changelog).
+
+## What changed in v1.7.2?
+
+Work-mode trim. Install backups must stay outside every folder the host scans for skills; afterward exactly one SKILL.md with name multi-agent-folder-cleanup under the host skill roots. Files matching the ZIP are not proof of loading. See [Changelog](Changelog).
 
 ## What changed in v1.7.1?
 
@@ -40,8 +52,12 @@ Only the Windows PowerShell audit helper can inspect placeholder attributes. A L
 
 ## Does installing the skill adopt the Project Rules?
 
-No. `references/project-rules/` is an optional template (4.0.0 in v1.7.1). Adoption is a separate owner decision. Fill section 13 and paste section 0 into hosts that never read the folder.
+No. `references/project-rules/` is an optional template. Adoption is a separate owner decision. Fill section 13 and paste section 0 into hosts that never read the folder.
 
 ## Where is workflow.md?
 
 Removed in v1.5.2. [SKILL.md](https://github.com/JesseRaber/multi-agent-folder-cleanup/blob/main/skills/multi-agent-folder-cleanup/SKILL.md) is the router. There is no `adapters/` tree.
+
+## How do I update an existing install?
+
+Keep the old copy outside every folder the host scans for skills. Afterward there must be exactly one `SKILL.md` with `name: multi-agent-folder-cleanup` under the host skill roots. Restart and check the reported version; files matching the ZIP are not proof the host loaded them. See [Install](Install).

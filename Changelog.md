@@ -1,6 +1,20 @@
 # Changelog
 
-Current release: **[v1.7.1](https://github.com/JesseRaber/multi-agent-folder-cleanup/releases/tag/v1.7.1)** (2026-10-09). The full history is [CHANGELOG.md](https://github.com/JesseRaber/multi-agent-folder-cleanup/blob/main/CHANGELOG.md). This page does not replace it.
+Current release: **[v1.8.0](https://github.com/JesseRaber/multi-agent-folder-cleanup/releases/tag/v1.8.0)**. The full history is [CHANGELOG.md](https://github.com/JesseRaber/multi-agent-folder-cleanup/blob/main/CHANGELOG.md). This page does not replace it.
+
+## v1.8.0 — smaller read sets, recycle-path test
+
+- Per-mode read sets reduced (Work on Project Rules 4.0.0+ from 6,706 to 4,757 tokens; Audit 8,185 to 6,676; Plan 6,055 to 5,292). Content moved to on-demand files: work-mode-baseline.md, audit-edge-cases.md, execute-principles.md, release-packages.md.
+- R255: Execute runs a recycle-path test before any delete and stops if the test file does not reach the Recycle Bin; no delete through a remote shell or bridge without a passing test.
+- Helper fixes: Generated line carries the UTC offset; space-before-offset session start times are parsed; `--session-index` lists logs without a header block.
+- README FAQ: Grok uses the microsoft-copilot-agent-only ZIP, not UNIVERSAL.
+- Release notes: [v1.8.0](https://github.com/JesseRaber/multi-agent-folder-cleanup/releases/tag/v1.8.0).
+
+## v1.7.2 — install backups and Work-mode trim
+
+- Work mode trimmed (references/work-mode.md reduced by removing repetition while preserving rules and anchors).
+- Install guides: keep the previous version's backup outside every folder the host scans for skills; afterward exactly one SKILL.md with name multi-agent-folder-cleanup under the host skill roots. Files matching the ZIP are not proof of loading.
+- Release notes: [v1.7.2](https://github.com/JesseRaber/multi-agent-folder-cleanup/releases/tag/v1.7.2).
 
 ## v1.7.1 — align with Project Rules 4.0.0
 
@@ -51,6 +65,3 @@ Current release: **[v1.7.1](https://github.com/JesseRaber/multi-agent-folder-cle
 - [v1.5.3](https://github.com/JesseRaber/multi-agent-folder-cleanup/releases/tag/v1.5.3) — audit parity and documentation corrections.
 - [v1.5.2](https://github.com/JesseRaber/multi-agent-folder-cleanup/releases/tag/v1.5.2) — `verify_move.py --root`; `workflow.md` removed.
 - [v1.5.1](https://github.com/JesseRaber/multi-agent-folder-cleanup/releases/tag/v1.5.1) — root identity, one canonical tracker, Copilot package.
-- [v1.5.0](https://github.com/JesseRaber/multi-agent-folder-cleanup/releases/tag/v1.5.0) — Work mode.
-
-Older notes remain in `packaging/RELEASE_NOTES_v*.md` and the changelog. Do not treat a release ZIP as newer than `main`.
