@@ -16,7 +16,7 @@ Goal: an agent opening a shared folder cold can tell what is true now, what is p
 - [Modes](Modes) — Work, Audit, Plan, and Execute
 - [Scripts](Scripts) — read-only audit, move, and record checks
 - [FAQ](FAQ) — common install and safety questions
-- [Changelog](Changelog) — what changed through v2.0.0 (v2.0.0 released 2026-10-14)
+- [Changelog](Changelog) — what changed through v2.0.0 (v2.0.0 released 2026-10-20)
 - [README](https://github.com/JesseRaber/multi-agent-folder-cleanup/blob/main/README.md) — repository landing page
 
 ## Install
